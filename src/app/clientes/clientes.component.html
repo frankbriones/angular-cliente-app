@@ -1,0 +1,81 @@
+<!-- <h2>Listado de Clientes</h2>
+
+<ul>
+  <li *ngFor="let c of clientes">
+    {{ c.nombre }} - {{ c.email }}
+  </li>
+</ul> -->
+
+<div class="container mt-4">
+  <h2 class="mb-3">Listado de Clientes</h2>
+
+  <button class="btn btn-success mb-3" (click)="abrirNuevo()">
+    + Nuevo Cliente
+    </button>
+
+  <table class="table table-striped table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of clientes">
+        <td>{{ c.id }}</td>
+        <td>{{ c.nombre }}</td>
+        <td>{{ c.email }}</td>
+        <td>
+          <button class="btn btn-sm btn-secondary me-2" (click)="editarCliente(c)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="eliminarCliente(c)" >Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- MODAL -->
+<div class="modal fade" id="clienteModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <form [formGroup]="clienteForm" (ngSubmit)="guardar()">
+
+        <div class="modal-header">
+          <h5 class="modal-title">
+            {{ editMode ? 'Editar Cliente' : 'Nuevo Cliente' }}
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input class="form-control" formControlName="nombre">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input class="form-control" formControlName="email">
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">
+            Cancelar
+          </button>
+          <button class="btn btn-primary" type="submit">
+            {{ editMode ? 'Actualizar' : 'Guardar' }}
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
